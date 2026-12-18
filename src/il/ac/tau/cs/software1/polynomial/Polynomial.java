@@ -130,7 +130,14 @@ public class Polynomial {
 	 */
 	public Polynomial getFirstDerivation() {
 		// TODO (Question 5): implement
-		return null;
+		if (coefficients.length == 1) {
+			return new Polynomial();
+		}
+		double[] newCoefficients = new double[coefficients.length - 1];
+		for (int i = 1; i < coefficients.length; i++) {
+			newCoefficients[i - 1] = coefficients[i] * i;
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
