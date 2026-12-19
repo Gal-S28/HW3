@@ -1,5 +1,8 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,7 +15,6 @@ public class CollectionsExercise {
 	 * @post: the given list and the maps in it are not changed
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
-		// TODO: implement
 		Map<Character, Map<String, Integer>> frequencies = new HashMap<>();
 		for (Map<Character, Set<String>> d : mapsList) {
 			for (Character c : d.keySet()) {
@@ -50,7 +52,13 @@ public class CollectionsExercise {
 	 * @post: lst is not changed
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+		List<Integer> copy = new ArrayList<>(lst);
+		Collections.sort(copy, new Comparator<Integer>() {
+			@Override
+			public int compare(Integer a, Integer b) {
+				return Double.compare(Math.cos(a % p), Math.cos(b % p));
+			}
+		});
+		return copy;
 	}
 }
